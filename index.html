@@ -168,24 +168,22 @@
     <section class="page" id="detailsPage" hidden>
       <p class="eyebrow">JARDIM ENCANTADO</p>
       <h2 class="section-title">Um cantinho especial</h2>
-      <p class="section-subtitle">Confira as informações para o nosso encontro e, se desejar, as sugestões de presente.</p>
+      <p class="section-subtitle">Esta é uma demonstração visual. Os dados abaixo são fictícios e não devem ser usados para pagamentos, ligações ou deslocamentos.</p>
 
       <section class="info-card">
-        <h3>🎁 SUGESTÃO DE PRESENTE PIX</h3>
-        <p class="hint">Chave Pix aleatória</p>
-        <div class="pix-key" id="pixKey"> (11) 94010-2857 </div>
-        <br>
-        <button class="copy-btn" id="copyPix" type="button">COPIAR CHAVE PIX</button>
-        <p class="hint" id="copyFeedback" aria-live="polite">Toque no botão para copiar a chave.</p>
-        <a class="btn secondary" id="callButton" href="tel:+5511940102857" style="margin-top:13px">TOQUE AQUI PARA LIGAR</a>
+        <h3>🎁 SUGESTÃO DE PRESENTE</h3>
+        <p class="hint">Dado ilustrativo</p>
+        <div class="pix-key" id="pixKey">CHAVE PIX FICTÍCIA</div>
+        <p class="hint">Nenhuma chave Pix real é exibida ou disponibilizada nesta demonstração. Não realize pagamentos.</p>
+        <p class="hint" style="margin-top:13px"><strong>CONTATO FICTÍCIO</strong><br>Número de telefone não disponível nesta demonstração. Nenhuma ligação será iniciada.</p>
       </section>
 
       <section class="info-card">
-        <h3>📍 LOCALIZAÇÃO</h3> <h3>FESTA NA PISCINA</h3>
-        <div class="location-placeholder" id="locationText">
-        </div>
-        <a class="btn map-btn" id="mapButton" href="#" target="_blank" rel="noopener" aria-disabled="true">ABRIR NO MAPA</a>
-        <p class="hint" id="mapFeedback">Toque para abrir a localização no Google Maps.</p>
+        <h3>📍 LOCALIZAÇÃO ILUSTRATIVA</h3>
+        <h3>FESTA NA PISCINA</h3>
+        <div class="location-placeholder" id="locationText">Espaço de Eventos Exemplo, Rua das Flores, 000, Cidade/UF. Endereço fictício.</div>
+        <button class="btn map-btn" id="mapButton" type="button" aria-disabled="true" disabled>MAPA INDISPONÍVEL NA DEMONSTRAÇÃO</button>
+        <p class="hint" id="mapFeedback">Este endereço é apenas ilustrativo. Não utilize para se deslocar.</p>
       </section>
 
       <button class="back" id="backButton" type="button">← VOLTAR AO CONVITE</button>
@@ -194,27 +192,10 @@
   </main>
 
   <script>
-    /*
-      PERSONALIZAÇÃO:
-      1. pixKey: mantenha a chave confirmada ou substitua pela chave definitiva.
-      2. locationText: informe o endereço completo quando estiver disponível.
-      3. locationUrl: cole o link compartilhável do Google Maps.
-      4. contactPhone: número para ligação, com código do país e DDD.
-    */
-    const CONFIG = {
-      pixKey: "91b9ced7-935a-4732-856d-5f7d5c3986bd",
-      locationText: "",
-      locationUrl: "https://maps.app.goo.gl/K44LWUbYRysKHCCk7?g_st=aw",
-      contactPhone: "5511940102857"
-    };
-
+    // Dados reais de Pix, telefone e localização foram removidos.
+    // Esta página é apenas uma demonstração com informações fictícias.
     const invitePage = document.getElementById("invitePage");
     const detailsPage = document.getElementById("detailsPage");
-    const pixKeyElement = document.getElementById("pixKey");
-    const locationTextElement = document.getElementById("locationText");
-    const mapButton = document.getElementById("mapButton");
-    const mapFeedback = document.getElementById("mapFeedback");
-    const callButton = document.getElementById("callButton");
 
     function openDetails() {
       invitePage.hidden = true;
@@ -232,36 +213,6 @@
       button.addEventListener("click", openDetails);
     });
     document.getElementById("backButton").addEventListener("click", backToInvite);
-
-    pixKeyElement.textContent = CONFIG.pixKey || "Chave Pix a informar";
-    if (CONFIG.locationText.trim()) {
-      locationTextElement.textContent = CONFIG.locationText;
-    }
-    if (CONFIG.locationUrl.trim()) {
-      mapButton.href = CONFIG.locationUrl;
-      mapButton.removeAttribute("aria-disabled");
-      mapFeedback.textContent = "Toque para abrir a localização no mapa.";
-    } else {
-      mapButton.addEventListener("click", event => event.preventDefault());
-    }
-    if (CONFIG.contactPhone.trim()) {
-      callButton.href = "tel:+" + CONFIG.contactPhone.replace(/\D/g, "");
-    }
-
-    document.getElementById("copyPix").addEventListener("click", async () => {
-      const key = CONFIG.pixKey.trim();
-      const feedback = document.getElementById("copyFeedback");
-      if (!key) {
-        feedback.textContent = "A chave Pix ainda será informada.";
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(key);
-        feedback.textContent = "Chave Pix copiada! 💗";
-      } catch {
-        feedback.textContent = "Não foi possível copiar automaticamente. Selecione a chave acima para copiar.";
-      }
-    });
   </script>
 </body>
 </html>
